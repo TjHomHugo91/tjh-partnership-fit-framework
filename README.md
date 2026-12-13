@@ -20,6 +20,6 @@ Framework → system → software. This repository holds the knowledge layer: th
 - The app is built in Lovable with two-way GitHub sync; the backend stays portable to managed or self-hosted Supabase (R-82).
 
 ## Versioning (R-83)
-- Every major update is a new version: `V1`, `V2`, … tagged in Git and packed as `Partnership_Fit_Framework_KB_[DD-MM-YYYY]_V[n].zip`.
+- Every major update is a new version: `V1`, `V2`, … frozen as a `release/vN` branch and packed as `Partnership_Fit_Framework_KB_[DD-MM-YYYY]_V[n].zip`.
 - The five most recent previous versions are always kept as releases.
 - Every document carries its own version table.
