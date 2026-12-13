@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "tjh/partnership-fit/person_profile/v1",
+  "title": "Person Profile — Partnership Fit Framework_12-12-2026_V1",
+  "type": "object",
+  "required": ["person_id", "tier", "consent", "version"],
+  "properties": {
+    "person_id": {"type": "string", "pattern": "^P-[0-9]{4}$"},
+    "display_name": {"type": "string"},
+    "tier": {"enum": ["T1_equity_partner", "T2_key_hire", "T3_commission_sales", "T4_jv_referral"]},
+    "entity": {"type": "string", "description": "e.g. ANG, OI Creations, SFP, Prosperitas"},
+    "consent": {
+      "type": "object",
+      "required": ["core_given", "birth_data_opt_in", "date"],
+      "properties": {
+        "core_given": {"type": "boolean"},
+        "birth_data_opt_in": {"type": "boolean"},
+        "date": {"type": "string", "format": "date"},
+        "retention_until": {"type": "string", "format": "date"}
+      }
+    },
+    "intake_responses": {"type": "array", "items": {"$ref": "#/$defs/response"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "dimensions": {"type": "object", "additionalProperties": {"$ref": "#/$defs/dimension"}},
+    "hypotheses": {"type": "array", "items": {"$ref": "#/$defs/hypothesis"}},
+    "drive_growth_map": {"$ref": "#/$defs/drive_growth_map"},
+    "seat_fit": {"type": "array", "items": {"$ref": "#/$defs/seat_fit"}},
+    "role_cycles": {"type": "array", "items": {"$ref": "#/$defs/role_cycle"}},
+    "ledger": {"type": "array", "items": {"$ref": "#/$defs/ledger_entry"}},
+    "version": {"$ref": "#/$defs/version"}
+  },
+  "$defs": {
+    "confidence": {"enum": ["claimed", "evidenced", "verified", "self_confirmed"]},
+    "response": {
+      "type": "object",
+      "required": ["question_id", "answer", "date"],
+      "properties": {
+        "question_id": {"type": "string", "description": "e.g. A1, K3"},
+        "answer": {"type": ["string", "array"]},
+        "free_text": {"type": "string"},
+        "date": {"type": "string", "format": "date"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["evidence_id", "type", "summary"],
+      "properties": {
+        "evidence_id": {"type": "string"},
+        "type": {"enum": ["document", "number", "reference", "trial_project", "observed_behaviour"]},
+        "summary": {"type": "string"},
+        "supports": {"type": "array", "items": {"type": "string"}},
+        "verified_by": {"type": "string"},
+        "date": {"type": "string", "format": "date"}
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "properties": {
+        "summary": {"type": "string"},
+        "score_1_to_5": {"type": "integer", "minimum": 1, "maximum": 5},
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "doc_path": {"type": "string"}
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": ["hypothesis_id", "modality", "aspect", "statement", "status"],
+      "properties": {
+        "hypothesis_id": {"type": "string"},
+        "modality": {"enum": ["astrology", "numerology", "chinese_zodiac", "bazi"]},
+        "aspect": {"type": "string", "description": "e.g. moon, life_path, year_animal"},
+        "statement": {"type": "string", "description": "behavioural, observable, falsifiable"},
+        "test_questions": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["untested", "partly_confirmed", "confirmed", "rejected"]},
+        "validation_log": {"type": "array", "items": {"type": "object"}},
+        "selection_weight": {"const": 0, "description": "Translation Layer never weighs in selection"},
+        "doc_path": {"type": "string"}
+      }
+    },
+    "drive_growth_map": {
+      "type": "object",
+      "properties": {
+        "pull": {"type": "array", "items": {"type": "string"}},
+        "healthy_push": {"type": "array", "items": {"type": "string"}},
+        "run_from": {"type": "array", "items": {"type": "string"}},
+        "expansion_signals": {"type": "array", "items": {"type": "string"}},
+        "contraction_signals": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "seat_fit": {
+      "type": "object",
+      "properties": {
+        "seat": {"enum": ["visionary", "integrator", "steward", "rainmaker", "operator", "specialist", "capital_partner", "connector"]},
+        "stage": {"enum": ["S1_start", "S2_build", "S3_run", "S4_scale", "S5_transfer"]},
+        "fit_1_to_5": {"type": "integer", "minimum": 1, "maximum": 5},
+        "reasoning": {"type": "string"}
+      }
+    },
+    "role_cycle": {
+      "type": "object",
+      "required": ["role", "entry_criteria", "exit_criteria"],
+      "properties": {
+        "role": {"type": "string"},
+        "seat": {"type": "string"},
+        "entry_date": {"type": "string", "format": "date"},
+        "entry_criteria": {"type": "array", "items": {"type": "string"}},
+        "commitment": {"type": "string"},
+        "responsibility": {"type": "array", "items": {"type": "string"}},
+        "reward_at_entry": {"type": "string"},
+        "expansion_signals": {"type": "array", "items": {"type": "string"}},
+        "contraction_signals": {"type": "array", "items": {"type": "string"}},
+        "milestone": {"type": "string"},
+        "graduation_exit": {"type": "string"},
+        "departure_exit": {"type": "string"},
+        "status": {"enum": ["planned", "active", "graduated", "lateral", "departed"]}
+      }
+    },
+    "ledger_entry": {
+      "type": "object",
+      "required": ["date", "type", "value_zar", "multiplier"],
+      "properties": {
+        "date": {"type": "string", "format": "date"},
+        "type": {"enum": ["unpaid_time", "cash", "equipment", "relationship_revenue", "idea_shipped", "other"]},
+        "description": {"type": "string"},
+        "value_zar": {"type": "number"},
+        "multiplier": {"type": "number", "description": "Slicing Pie: e.g. 2 for non-cash, 4 for cash"},
+        "slices": {"type": "number"}
+      }
+    },
+    "version": {
+      "type": "object",
+      "required": ["number", "date"],
+      "properties": {
+        "number": {"type": "string"},
+        "date": {"type": "string", "format": "date"},
+        "change": {"type": "string"},
+        "previous_versions_kept": {"type": "integer", "minimum": 5}
+      }
+    }
+  }
+}
